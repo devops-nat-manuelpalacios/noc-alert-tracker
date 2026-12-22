@@ -40,3 +40,12 @@ def test_deduplication_ignores_spaces_and_case():
     assert first.alert_id == second.alert_id
     assert second.occurrences == 2
     assert second.site_code == "LIM-SITE-02"
+
+
+def test_nat4_resolution_note_stored_and_trimmed():
+    tracker = AlertTracker()
+    alert = tracker.ingest_alert("LIM-SITE-05", "SITE_DOWN", "CRITICAL")
+
+    resolved = tracker.resolve_alert(alert.alert_id, "  Enlace restablecido  ")
+    assert resolved.status == "RESOLVED"
+    assert resolved.resolution_note == "Enlace restablecido"
