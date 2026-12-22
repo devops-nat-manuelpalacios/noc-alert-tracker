@@ -49,3 +49,4 @@ def test_nat4_resolution_note_stored_and_trimmed():
     resolved = tracker.resolve_alert(alert.alert_id, "  Enlace restablecido  ")
     assert resolved.status == "RESOLVED"
     assert resolved.resolution_note == "Enlace restablecido"
+    assert False, "forzar fallo NAT-4"
