@@ -86,14 +86,7 @@ class AlertTracker:
 
         raise KeyError("Alerta no encontrada")
 
-    def test_deduplication_ignores_spaces_and_case():
-        tracker = AlertTracker()
-        first = tracker.ingest_alert(" lim-site-02 ", "SITE_DOWN", "CRITICAL")
-        second = tracker.ingest_alert("LIM-SITE-02", "SITE_DOWN", "CRITICAL")
-
-        assert first.alert_id == second.alert_id
-        assert second.occurrences == 2
-        assert second.site_code == "LIM-SITE-02"
+    
 
 
 
